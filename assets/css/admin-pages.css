@@ -11,7 +11,7 @@
 	--ri-accent-ink: #2C43B8;
 	--ri-ink: #1A222C;
 	--ri-ink-soft: #4a5160;
-	--ri-muted: #6d7585;
+	--ri-muted: #646c7b;
 	--ri-line: #e4e7ed;
 	--ri-surface: #ffffff;
 	--ri-page: #f5f7f8;
@@ -371,13 +371,20 @@
 }
 
 .rintent-support-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	color: var(--ri-muted);
-	font-size: 16px;
 	line-height: 1;
 	cursor: pointer;
 	border: 0;
 	background: none;
-	padding: 2px 6px;
+	padding: 4px;
+}
+
+.rintent-support-remove .rintent-icon {
+	display: block;
+	pointer-events: none;
 }
 
 .rintent-support-remove:hover {
@@ -520,10 +527,35 @@
 }
 
 .rintent-theming-ref summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	list-style: none;
 	cursor: pointer;
 	font-weight: 600;
 	font-size: 12.5px;
 	color: var(--ri-accent-ink);
+}
+
+/* The chevron replaces the browser's own disclosure triangle. */
+.rintent-theming-ref summary::-webkit-details-marker {
+	display: none;
+}
+
+.rintent-theming-ref summary .rintent-icon {
+	display: block;
+	flex: none;
+	margin-inline-start: -4px;
+}
+
+/* Right to left, closed: the chevron points left, toward the text. */
+.rtl .rintent-theming-ref summary .rintent-icon {
+	transform: scaleX(-1);
+}
+
+.rintent-theming-ref[open] summary .rintent-icon,
+.rtl .rintent-theming-ref[open] summary .rintent-icon {
+	transform: rotate(90deg);
 }
 
 .rintent-theming-ref table {

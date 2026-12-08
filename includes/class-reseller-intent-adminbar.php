@@ -65,21 +65,30 @@ final class Reseller_Intent_Adminbar {
 		$pulse     = $this->pulse();
 		$dashboard = admin_url( 'admin.php?page=' . Reseller_Intent_Admin::PAGE_SLUG );
 
-		$bar->add_node(
-			array(
-				'id'    => 'rintent-pulse',
-				'title' => '<span class="ab-icon dashicons-before dashicons-chart-bar" aria-hidden="true"></span><span class="ab-label">'
-					. esc_html( number_format_i18n( $pulse['total'] ) ) . '</span>',
-				'href'  => $dashboard,
-				'meta'  => array(
-					'title' => sprintf(
-						/* translators: %s: number of tracked events */
-						__( 'Reseller Intent: %s events tracked today', 'reseller-intent' ),
-						number_format_i18n( $pulse['total'] )
-					),
+		$node = array(
+			'id'    => 'rintent-pulse',
+			'title' => '<span class="ab-icon dashicons-before dashicons-chart-bar" aria-hidden="true"></span><span class="ab-label">'
+				. esc_html( number_format_i18n( $pulse['total'] ) ) . '</span>',
+			'href'  => $dashboard,
+			'meta'  => array(
+				'title' => sprintf(
+					/* translators: %s: number of tracked events */
+					__( 'Reseller Intent: %s events tracked today', 'reseller-intent' ),
+					number_format_i18n( $pulse['total'] )
 				),
-			)
+			),
 		);
+
+		/*
+		 * WordPress 7.2 draws toolbar icons from its own outline set and
+		 * hides the dashicon span once a node names one. Earlier versions
+		 * have no such argument and keep showing the dashicon.
+		 */
+		if ( function_exists( 'wp_is_valid_icon_name' ) ) {
+			$node['icon'] = 'core-admin/trending-up';
+		}
+
+		$bar->add_node( $node );
 
 		$bar->add_node(
 			array(

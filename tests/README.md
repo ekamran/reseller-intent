@@ -15,7 +15,7 @@ functions). No WordPress, no database, no network.
 
     php tests/unit/harness.php
 
-Runs on PHP 7.4 through 8.4 in CI.
+Runs on PHP 7.4 through 8.6 in CI.
 
 ## build/check-build.sh
 

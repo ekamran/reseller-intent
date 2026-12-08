@@ -66,15 +66,34 @@
 			return input;
 		}
 
+		/*
+		 * The same close icon the saved rows get from PHP: WordPress's
+		 * outline set (GPL-2.0-or-later), built as nodes, not markup.
+		 */
+		function closeIcon() {
+			var ns = 'http://www.w3.org/2000/svg';
+			var svg = document.createElementNS(ns, 'svg');
+			var path = document.createElementNS(ns, 'path');
+			var attrs = { 'class': 'rintent-icon', viewBox: '0 0 24 24', width: '18', height: '18', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', 'aria-hidden': 'true', focusable: 'false' };
+
+			Object.keys(attrs).forEach(function(key) {
+				svg.setAttribute(key, attrs[key]);
+			});
+			path.setAttribute('d', 'M5 19L19 5M19 19L5 5');
+			svg.appendChild(path);
+
+			return svg;
+		}
+
 		addButton.addEventListener('click', function() {
 			var tbody = document.querySelector('#rintent-support-rows tbody');
 			var row = document.createElement('tr');
 			var remove = document.createElement('button');
 
 			remove.type = 'button';
-			remove.className = 'button-link-delete rintent-support-remove';
+			remove.className = 'rintent-support-remove';
 			remove.setAttribute('aria-label', config.ariaRemoveRow || 'Remove row');
-			remove.textContent = '\u00d7';
+			remove.appendChild(closeIcon());
 
 			row.appendChild(cell(textInput('support_label[]', config.ariaSupportLabel || 'Support entry label', '')));
 			row.appendChild(cell(textInput('support_number[]', config.ariaSupportNumber || 'Support phone number', '+1-480-000-0000')));
@@ -87,8 +106,11 @@
 	}
 
 	document.addEventListener('click', function(event) {
-		if (event.target.classList && event.target.classList.contains('rintent-support-remove')) {
-			event.target.closest('tr').remove();
+		// The button holds an icon, so the click can land on the svg inside it.
+		var remove = event.target.closest ? event.target.closest('.rintent-support-remove') : null;
+
+		if (remove) {
+			remove.closest('tr').remove();
 		}
 	});
 

@@ -45,7 +45,7 @@ only ever be computed one way.
 | Requirement | Version |
 |---|---|
 | WordPress | 6.2 or newer |
-| PHP | 7.4 or newer, tested through 8.5 |
+| PHP | 7.4 or newer, tested through 8.6 |
 | Reseller Store | 2.2.17 or newer |
 
 ## Development
@@ -72,7 +72,7 @@ stubs):
 /path/to/that/vendor/bin/phpstan analyse -c phpstan.neon.dist
 ```
 
-Every change is checked on PHP 7.4 through 8.5, on WordPress 6.2 and on the
+Every change is checked on PHP 7.4 through 8.6, on WordPress 6.2 and on the
 current release, before it ships.
 
 ## Support the project

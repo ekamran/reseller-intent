@@ -121,6 +121,17 @@ acheck( 'schema rejects an unknown range key', is_wp_error( $bad ) );
 $bad2 = wp_get_ability( 'reseller-intent/get-top-tlds' )->execute( array( 'range' => '30', 'bogus' => 1 ) );
 acheck( 'schema rejects unknown input keys', is_wp_error( $bad2 ) );
 
+// No input at all, as a bare REST call or execute() sends it: every read
+// ability falls back to its documented defaults instead of refusing it.
+$no_input_failed = array();
+foreach ( array_keys( $inputs ) as $slug ) {
+	$result = wp_get_ability( 'reseller-intent/' . $slug )->execute();
+	if ( is_wp_error( $result ) ) {
+		$no_input_failed[] = $slug . ' (' . $result->get_error_code() . ')';
+	}
+}
+acheck( 'every read ability runs with no input', array() === $no_input_failed, implode( ', ', $no_input_failed ) );
+
 // The write ability is marked as such and runs.
 $refresh = wp_get_ability( 'reseller-intent/refresh-tld-prices' );
 acheck( 'refresh is not readonly', false === $refresh->get_meta_item( 'annotations' )['readonly'] );

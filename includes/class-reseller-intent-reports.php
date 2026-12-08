@@ -999,9 +999,10 @@ final class Reseller_Intent_Reports {
 	}
 
 	/**
-	 * The one name people kept typing this week, or null.
+	 * The one name people kept typing this week, or null. `product` is 1
+	 * when the name is a product's catalog id rather than a domain.
 	 *
-	 * @return object|null {label, hits}
+	 * @return object|null {label, hits, product}
 	 */
 	public static function glance_lead( $week_start ) {
 		global $wpdb;
@@ -1010,7 +1011,7 @@ final class Reseller_Intent_Reports {
 
 		return $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT domain_query AS label, COUNT(*) AS hits
+				"SELECT domain_query AS label, COUNT(*) AS hits, MAX(event_type = 'product_add') AS product
 				FROM {$table_name}
 				WHERE created_at >= %s
 					AND domain_query <> ''

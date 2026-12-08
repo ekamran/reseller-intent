@@ -2,52 +2,54 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Reseller Intent for GoDaddy Reseller Store 2.4.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/reseller-intent\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-07T16:27:20+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-08T08:07:32+00:00\n"
+"Project-Id-Version: Reseller Intent for GoDaddy Reseller Store 2.4.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/reseller-intent\n"
 "X-Domain: reseller-intent\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: reseller-intent.php
+#: reseller-intent.php:3
 msgid "Reseller Intent for GoDaddy Reseller Store"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: reseller-intent.php
+#: reseller-intent.php:4
 msgid "https://wordpress.org/plugins/reseller-intent/"
 msgstr ""
 
 #. Description of the plugin
-#: reseller-intent.php
+#: reseller-intent.php:5
 msgid "See which domains visitors search on your reseller storefront, which ones they pick, and which ones they take to cart."
 msgstr ""
 
 #. Author of the plugin
-#: reseller-intent.php
+#: reseller-intent.php:7
 msgid "Kamran Abdul Aziz"
 msgstr ""
 
 #. Author URI of the plugin
-#: reseller-intent.php
+#: reseller-intent.php:8
 msgid "https://shifteq.com"
 msgstr ""
 
 #: includes/class-reseller-intent-abilities.php:38
-#: includes/class-reseller-intent-admin.php:76
-#: includes/class-reseller-intent-admin.php:77
-#: includes/class-reseller-intent-admin.php:1250
-#: includes/class-reseller-intent-adminbar.php:124
+#: includes/class-reseller-intent-admin.php:109
+#: includes/class-reseller-intent-admin.php:117
+#: includes/class-reseller-intent-admin.php:129
+#: includes/class-reseller-intent-admin.php:130
+#: includes/class-reseller-intent-admin.php:1350
+#: includes/class-reseller-intent-adminbar.php:133
 #: includes/class-reseller-intent-health.php:34
 #: includes/class-reseller-intent-health.php:108
 #: includes/class-reseller-intent.php:291
-#: assets/js/admin.js:1055
+#: assets/js/admin.js:1133
 msgid "Reseller Intent"
 msgstr ""
 
@@ -183,772 +185,773 @@ msgstr ""
 msgid "Fetches fresh prices for every TLD strip on the site right now instead of waiting for the scheduled refresh."
 msgstr ""
 
-#: includes/class-reseller-intent-abilities.php:414
+#: includes/class-reseller-intent-abilities.php:420
 msgid "Window: the last 7, 30 or 90 days, all time, or custom with from and to. Default 30."
 msgstr ""
 
-#: includes/class-reseller-intent-abilities.php:419
+#: includes/class-reseller-intent-abilities.php:425
 msgid "Custom range start, YYYY-MM-DD in the site timezone."
 msgstr ""
 
-#: includes/class-reseller-intent-abilities.php:424
+#: includes/class-reseller-intent-abilities.php:430
 msgid "Custom range end, YYYY-MM-DD, inclusive."
 msgstr ""
 
-#: includes/class-reseller-intent-abilities.php:428
+#: includes/class-reseller-intent-abilities.php:434
 msgid "Only events from this page path, like /domains/. Leave empty for every page."
 msgstr ""
 
 #. translators: %d: default number of rows
-#: includes/class-reseller-intent-abilities.php:443
+#: includes/class-reseller-intent-abilities.php:449
 #, php-format
 msgid "Rows to return. Default %d."
 msgstr ""
 
-#: includes/class-reseller-intent-abilities.php:499
+#: includes/class-reseller-intent-abilities.php:505
 msgid "How many distinct entries the whole window has, beyond the rows returned."
 msgstr ""
 
-#: includes/class-reseller-intent-abilities.php:525
+#: includes/class-reseller-intent-abilities.php:531
 msgid "A custom range needs from and to as YYYY-MM-DD, in order, at most two years apart."
 msgstr ""
 
 #. translators: 1: range start date, 2: range end date
-#: includes/class-reseller-intent-abilities.php:534
-#: includes/class-reseller-intent-admin.php:958
+#: includes/class-reseller-intent-abilities.php:540
+#: includes/class-reseller-intent-admin.php:1058
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-reseller-intent-abilities.php:540
-#: includes/class-reseller-intent-admin.php:964
+#: includes/class-reseller-intent-abilities.php:547
+#: includes/class-reseller-intent-admin.php:1064
 #, php-format
 msgid "Last %d days"
 msgstr ""
 
-#: includes/class-reseller-intent-abilities.php:541
-#: includes/class-reseller-intent-admin.php:965
-#: assets/js/admin.js:38
+#: includes/class-reseller-intent-abilities.php:550
+#: includes/class-reseller-intent-admin.php:1065
+#: assets/js/admin.js:69
 msgid "Lifetime"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:87
-#: includes/class-reseller-intent-admin.php:88
+#: includes/class-reseller-intent-admin.php:140
+#: includes/class-reseller-intent-admin.php:141
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:96
-#: includes/class-reseller-intent-admin.php:97
-#: includes/class-reseller-intent-admin.php:156
+#: includes/class-reseller-intent-admin.php:149
+#: includes/class-reseller-intent-admin.php:150
+#: includes/class-reseller-intent-admin.php:253
 msgid "Shortcodes"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:105
-#: includes/class-reseller-intent-admin.php:106
-#: includes/class-reseller-intent-admin.php:384
+#: includes/class-reseller-intent-admin.php:158
+#: includes/class-reseller-intent-admin.php:159
+#: includes/class-reseller-intent-admin.php:481
 msgid "Settings"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:139
+#: includes/class-reseller-intent-admin.php:236
 msgid "Prices are cached after the strip first renders."
 msgstr ""
 
 #. translators: 1: time since the last price refresh, 2: time until the next one
-#: includes/class-reseller-intent-admin.php:143
+#: includes/class-reseller-intent-admin.php:240
 #, php-format
 msgid "Prices refreshed %1$s ago · next auto-refresh in %2$s"
 msgstr ""
 
 #. translators: %s: time since the last price refresh
-#: includes/class-reseller-intent-admin.php:149
+#: includes/class-reseller-intent-admin.php:246
 #, php-format
 msgid "Prices refreshed %s ago"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:157
+#: includes/class-reseller-intent-admin.php:254
 msgid "Everything for each shortcode lives on its card: options, live preview, and the code to copy."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:162
+#: includes/class-reseller-intent-admin.php:259
 msgid "Support numbers saved."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:164
+#: includes/class-reseller-intent-admin.php:261
 msgid "Support numbers reset to the GoDaddy defaults."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:166
+#: includes/class-reseller-intent-admin.php:263
 msgid "TLD prices refreshed from the storefront API."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:168
+#: includes/class-reseller-intent-admin.php:265
 msgid "Nothing to refresh yet. Prices are cached after the TLD strip renders for the first time."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:173
+#: includes/class-reseller-intent-admin.php:270
 msgid "TLD price strip"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:174
+#: includes/class-reseller-intent-admin.php:271
 msgid "Live TLD price pills that always match checkout. Cached 12 hours, refreshed in the background."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:178
+#: includes/class-reseller-intent-admin.php:275
 msgid "TLDs"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:181
+#: includes/class-reseller-intent-admin.php:278
 msgid "Comma-separated, dots optional. Order here is display order."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:185
-#: includes/class-reseller-intent-admin.php:448
+#: includes/class-reseller-intent-admin.php:282
+#: includes/class-reseller-intent-admin.php:545
 msgid "Theme"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:187
+#: includes/class-reseller-intent-admin.php:284
 msgid "Light"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:187
+#: includes/class-reseller-intent-admin.php:284
 msgid "Dark"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:188
+#: includes/class-reseller-intent-admin.php:285
 msgid "Dark is for dark page sections on your site. Prices there use the Dark accent from Settings."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:192
+#: includes/class-reseller-intent-admin.php:289
 msgid "\"More\" pill"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:195
+#: includes/class-reseller-intent-admin.php:292
 msgid "Text on the more pill"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:195
+#: includes/class-reseller-intent-admin.php:292
 #: includes/class-reseller-intent-tld-strip.php:162
 msgid "More TLDs"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:196
+#: includes/class-reseller-intent-admin.php:293
 msgid "Link for the more pill"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:198
+#: includes/class-reseller-intent-admin.php:295
 msgid "Optional link pill at the end. Leave the link empty to hide it."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:202
-#: includes/class-reseller-intent-admin.php:272
-#: includes/class-reseller-intent-admin.php:342
+#: includes/class-reseller-intent-admin.php:299
+#: includes/class-reseller-intent-admin.php:369
+#: includes/class-reseller-intent-admin.php:439
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:205
-#: includes/class-reseller-intent-admin.php:275
-#: includes/class-reseller-intent-admin.php:345
+#: includes/class-reseller-intent-admin.php:302
+#: includes/class-reseller-intent-admin.php:372
+#: includes/class-reseller-intent-admin.php:442
 msgid "Copy"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:209
-#: includes/class-reseller-intent-admin.php:279
-#: includes/class-reseller-intent-admin.php:349
+#: includes/class-reseller-intent-admin.php:306
+#: includes/class-reseller-intent-admin.php:376
+#: includes/class-reseller-intent-admin.php:446
 msgid "Live preview"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:211
-#: includes/class-reseller-intent-admin.php:281
+#: includes/class-reseller-intent-admin.php:308
+#: includes/class-reseller-intent-admin.php:378
 msgid "Rendering..."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:212
+#: includes/class-reseller-intent-admin.php:309
 msgid "Exactly what visitors get, live prices included."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:221
+#: includes/class-reseller-intent-admin.php:318
 msgid "Refresh prices now"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:228
+#: includes/class-reseller-intent-admin.php:325
 msgid "Live product price"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:229
+#: includes/class-reseller-intent-admin.php:326
 msgid "Pick a product family, print its live price. Families come from your imported GoDaddy catalog. Every plan is included automatically, so the number stays correct when prices change."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:233
+#: includes/class-reseller-intent-admin.php:330
 msgid "No product families yet. Import your Reseller Store products first, plans group into families automatically."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:236
+#: includes/class-reseller-intent-admin.php:333
 msgid "Product family"
 msgstr ""
 
 #. translators: 1: family name, 2: number of plans
-#: includes/class-reseller-intent-admin.php:243
+#: includes/class-reseller-intent-admin.php:340
 #, php-format
 msgid "%1$s (%2$s plan)"
 msgid_plural "%1$s (%2$s plans)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-reseller-intent-admin.php:248
+#: includes/class-reseller-intent-admin.php:345
 msgid "No individual product picking. A family is priced as a whole."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:252
+#: includes/class-reseller-intent-admin.php:349
 msgid "Show"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:255
+#: includes/class-reseller-intent-admin.php:352
 msgid "Price range, cheapest to highest"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:256
+#: includes/class-reseller-intent-admin.php:353
 msgid "Cheapest price"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:257
+#: includes/class-reseller-intent-admin.php:354
 msgid "Highest price"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:262
+#: includes/class-reseller-intent-admin.php:359
 msgid "Text around it"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:265
+#: includes/class-reseller-intent-admin.php:362
 msgid "Text before the price"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:266
+#: includes/class-reseller-intent-admin.php:363
 msgid "Text after the price"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:268
+#: includes/class-reseller-intent-admin.php:365
 msgid "Pre-filled from the family. Click and type to change. Spacing is handled for you."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:289
-#: includes/class-reseller-intent-admin.php:360
+#: includes/class-reseller-intent-admin.php:386
+#: includes/class-reseller-intent-admin.php:457
 msgid "Style hooks:"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:291
+#: includes/class-reseller-intent-admin.php:388
 msgid "old ids=\"\" embeds keep working"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:299
-#: includes/class-reseller-intent-admin.php:316
-#: includes/class-reseller-intent-admin.php:646
+#: includes/class-reseller-intent-admin.php:396
+#: includes/class-reseller-intent-admin.php:413
+#: includes/class-reseller-intent-admin.php:743
 msgid "Support phone number"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:300
+#: includes/class-reseller-intent-admin.php:397
 msgid "Shows each visitor the right regional number from their browser timezone. No lookup service, page-cache safe. Flag and number as a call link, nothing else."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:304
+#: includes/class-reseller-intent-admin.php:401
 msgid "Numbers"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:311
+#: includes/class-reseller-intent-admin.php:408
 msgid "Label"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:311
+#: includes/class-reseller-intent-admin.php:408
 msgid "Phone number"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:311
+#: includes/class-reseller-intent-admin.php:408
 msgid "Countries"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:315
-#: includes/class-reseller-intent-admin.php:645
-msgid "Support entry label"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:315
-msgid "US Support"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:317
-#: includes/class-reseller-intent-admin.php:647
-msgid "Country codes for this number"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:317
-msgid "empty = default"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:318
-#: includes/class-reseller-intent-admin.php:648
+#: includes/class-reseller-intent-admin.php:408
+#: includes/class-reseller-intent-admin.php:415
+#: includes/class-reseller-intent-admin.php:745
 msgid "Remove row"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:325
-msgid "Countries: 2-letter codes like IN, US, AE. One row with empty countries is the default for everyone else. Your list is saved; plugin updates never touch it."
+#: includes/class-reseller-intent-admin.php:412
+#: includes/class-reseller-intent-admin.php:742
+msgid "Support entry label"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:326
-msgid "Full country code list"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:329
-msgid "Add number"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:330
-msgid "Save numbers"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:332
-msgid "Replace your list with the GoDaddy default numbers? Your custom entries will be removed."
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:332
-msgid "Reset to GoDaddy defaults"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:333
-msgid "Your own list active"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:335
-msgid "GoDaddy defaults active"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:354
-msgid "Localized with your browser timezone, using the same script visitors get. Each visitor sees their own regional number."
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:385
-msgid "Everything is optional. Tracking works out of the box."
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:390
-#: assets/js/admin.js:1140
-msgid "Settings saved."
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:399
-msgid "Store widgets"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:400
-msgid "Styling for the Reseller Store elements on your site. Turn the style pack off if it fights with your theme. Tracking is never affected."
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:404
-msgid "Style pack"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:408
-msgid "Style the Reseller Store widgets"
-msgstr ""
-
-#: includes/class-reseller-intent-admin.php:410
-msgid "Accent buttons, aligned rows, skeleton loading, mobile layout. Covers the domain search, simple search, transfer, Add to cart, cart and sign in, whether you place them as shortcodes, widgets or blocks. Dark page sections are detected automatically; force either way with a .rintent-dark or .rintent-light wrapper class."
+#: includes/class-reseller-intent-admin.php:412
+msgid "US Support"
 msgstr ""
 
 #: includes/class-reseller-intent-admin.php:414
+#: includes/class-reseller-intent-admin.php:744
+msgid "Country codes for this number"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:414
+msgid "empty = default"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:422
+msgid "Countries: 2-letter codes like IN, US, AE. One row with empty countries is the default for everyone else. Your list is saved; plugin updates never touch it."
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:423
+msgid "Full country code list"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:426
+msgid "Add number"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:427
+msgid "Save numbers"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:429
+msgid "Replace your list with the GoDaddy default numbers? Your custom entries will be removed."
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:429
+msgid "Reset to GoDaddy defaults"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:430
+msgid "Your own list active"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:432
+msgid "GoDaddy defaults active"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:451
+msgid "Localized with your browser timezone, using the same script visitors get. Each visitor sees their own regional number."
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:482
+msgid "Everything is optional. Tracking works out of the box."
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:487
+#: assets/js/admin.js:1218
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:496
+msgid "Store widgets"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:497
+msgid "Styling for the Reseller Store elements on your site. Turn the style pack off if it fights with your theme. Tracking is never affected."
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:501
+msgid "Style pack"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:505
+msgid "Style the Reseller Store widgets"
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:507
+msgid "Accent buttons, aligned rows, skeleton loading, mobile layout. Covers the domain search, simple search, transfer, Add to cart, cart and sign in, whether you place them as shortcodes, widgets or blocks. Dark page sections are detected automatically; force either way with a .rintent-dark or .rintent-light wrapper class."
+msgstr ""
+
+#: includes/class-reseller-intent-admin.php:511
 msgid "Floating \"Clear All\" button under the search bar"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:418
+#: includes/class-reseller-intent-admin.php:515
 msgid "Clear All button text"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:418
+#: includes/class-reseller-intent-admin.php:515
 #: includes/class-reseller-intent-assets.php:105
 msgid "Clear All"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:420
+#: includes/class-reseller-intent-admin.php:517
 msgid "Its button text, any wording or language. Leave empty for the default."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:426
+#: includes/class-reseller-intent-admin.php:523
 msgid "Accent color"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:429
+#: includes/class-reseller-intent-admin.php:526
 msgid "Used by the styled store widgets and the TLD price strip."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:433
+#: includes/class-reseller-intent-admin.php:530
 msgid "Corners"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:437
+#: includes/class-reseller-intent-admin.php:534
 msgid "Rounded"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:438
+#: includes/class-reseller-intent-admin.php:535
 msgid "Square"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:439
+#: includes/class-reseller-intent-admin.php:536
 msgid "Pill"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:441
+#: includes/class-reseller-intent-admin.php:538
 msgid "Rounding on the search bar, result rows, product cards and every button."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:445
+#: includes/class-reseller-intent-admin.php:542
 msgid "Domain name size"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:449
+#: includes/class-reseller-intent-admin.php:546
 msgid "Size in pixels for the domain name in search results. Leave empty to keep your theme’s size."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:453
+#: includes/class-reseller-intent-admin.php:550
 msgid "Price color"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:456
+#: includes/class-reseller-intent-admin.php:553
 msgid "Prices in search results. Clear it to keep your theme’s color."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:460
+#: includes/class-reseller-intent-admin.php:557
 msgid "Store links"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:464
+#: includes/class-reseller-intent-admin.php:561
 msgid "Open store links in a new tab"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:466
+#: includes/class-reseller-intent-admin.php:563
 msgid "Searching, transferring and checking out all finish on GoDaddy. This leaves your site open behind them, so a visitor can come back and search again. Covers Continue to cart, the simple search and transfer boxes, Add to cart, the cart and the sign in link."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:470
+#: includes/class-reseller-intent-admin.php:567
 msgid "Dark accent"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:475
+#: includes/class-reseller-intent-admin.php:572
 msgid "Pick my own color for dark sections"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:477
+#: includes/class-reseller-intent-admin.php:574
 msgid "Otherwise your accent is auto-lightened just enough to stay readable on dark surfaces. Buttons keep the accent everywhere."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:481
+#: includes/class-reseller-intent-admin.php:578
 msgid "Theming reference: CSS classes and variables"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:482
+#: includes/class-reseller-intent-admin.php:579
 msgid "Target these from your theme or Additional CSS to restyle any part of the widget."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:483
+#: includes/class-reseller-intent-admin.php:580
 msgid "Set the variables, not the classes, wherever you can."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:483
+#: includes/class-reseller-intent-admin.php:580
 msgid "A variable wins on its own. Targeting a class needs !important, because the style pack has to outrank themes that reach the same buttons through selectors like button:not(:hover):not(:active)."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:486
+#: includes/class-reseller-intent-admin.php:583
 msgid "Element"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:486
+#: includes/class-reseller-intent-admin.php:583
 msgid "CSS class / variable"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:488
+#: includes/class-reseller-intent-admin.php:585
 msgid "Domain name in results"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:489
+#: includes/class-reseller-intent-admin.php:586
 msgid "Price"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:490
+#: includes/class-reseller-intent-admin.php:587
 msgid "Clear All button"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:491
+#: includes/class-reseller-intent-admin.php:588
 msgid "Result row card"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:492
+#: includes/class-reseller-intent-admin.php:589
 msgid "Available / taken wording"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:493
+#: includes/class-reseller-intent-admin.php:590
 msgid "Price and button column"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:494
+#: includes/class-reseller-intent-admin.php:591
 msgid "Exact match block"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:495
+#: includes/class-reseller-intent-admin.php:592
 msgid "Loading placeholder rows"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:496
+#: includes/class-reseller-intent-admin.php:593
 msgid "Small print under results"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:497
+#: includes/class-reseller-intent-admin.php:594
 msgid "Error message"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:498
+#: includes/class-reseller-intent-admin.php:595
 msgid "Search button / Continue to cart"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:499
+#: includes/class-reseller-intent-admin.php:596
 msgid "Simple search / transfer bar"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:500
+#: includes/class-reseller-intent-admin.php:597
 msgid "Add to cart button"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:501
+#: includes/class-reseller-intent-admin.php:598
 msgid "Product pod card"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:501
+#: includes/class-reseller-intent-admin.php:598
 msgid "(shortcode / widget spelling)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:502
+#: includes/class-reseller-intent-admin.php:599
 msgid "Cart and sign in links"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:503
+#: includes/class-reseller-intent-admin.php:600
 msgid "Select / Selected links"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:504
+#: includes/class-reseller-intent-admin.php:601
 msgid "Accent (buttons, focus ring)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:504
+#: includes/class-reseller-intent-admin.php:601
 msgid "(set by the color picker above)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:505
+#: includes/class-reseller-intent-admin.php:602
 msgid "Accent as text on light surfaces"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:505
+#: includes/class-reseller-intent-admin.php:602
 msgid "(the accent darkened only as far as it needs to stay readable, used for prices in the light TLD strip)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:506
+#: includes/class-reseller-intent-admin.php:603
 msgid "Accent on dark surfaces"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:506
+#: includes/class-reseller-intent-admin.php:603
 msgid "(set by the Dark accent picker above; this variable overrides it)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:507
+#: includes/class-reseller-intent-admin.php:604
 msgid "Text on accent buttons"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:507
+#: includes/class-reseller-intent-admin.php:604
 msgid "(auto-computed for contrast; set to force your own)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:508
+#: includes/class-reseller-intent-admin.php:605
 msgid "Buttons on dark sections"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:508
+#: includes/class-reseller-intent-admin.php:605
 msgid "(default: the accent; the Dark accent picker never recolors buttons)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:509
+#: includes/class-reseller-intent-admin.php:606
 msgid "Corner rounding"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:509
+#: includes/class-reseller-intent-admin.php:606
 msgid "(search bar, result rows and buttons; default 8px, use 0 for square or 50px for pills)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:510
+#: includes/class-reseller-intent-admin.php:607
 msgid "Dark section context"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:510
+#: includes/class-reseller-intent-admin.php:607
 msgid "(wrapper classes; auto-detected when absent)"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:513
+#: includes/class-reseller-intent-admin.php:610
 msgid "Example:"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:522
+#: includes/class-reseller-intent-admin.php:619
 msgid "Tracking"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:523
+#: includes/class-reseller-intent-admin.php:620
 msgid "Anonymous by design. No cookies, no fingerprints, no IP stored. Bots are never recorded."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:527
+#: includes/class-reseller-intent-admin.php:624
 msgid "Ignore searches"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:530
+#: includes/class-reseller-intent-admin.php:627
 msgid "One pattern per line, matched against searched domains. * is a wildcard. Handy for your own test searches."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:534
+#: includes/class-reseller-intent-admin.php:631
 msgid "Admin bar"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:538
+#: includes/class-reseller-intent-admin.php:635
 msgid "Show today’s count in the admin bar"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:540
+#: includes/class-reseller-intent-admin.php:637
 msgid "Everything tracked today, on the site and in the admin, with the breakdown one hover away. Only people who can see this dashboard see it."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:548
+#: includes/class-reseller-intent-admin.php:645
 msgid "Data"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:549
+#: includes/class-reseller-intent-admin.php:646
 msgid "Everything lives in one table in your own database. Nothing leaves the site."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:553
+#: includes/class-reseller-intent-admin.php:650
 msgid "Retention"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:557
+#: includes/class-reseller-intent-admin.php:654
 msgid "days"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:559
+#: includes/class-reseller-intent-admin.php:656
 msgid "Events older than this are deleted once a day. 0 keeps everything forever. Specific windows can be cleared from the dashboard any time."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:563
+#: includes/class-reseller-intent-admin.php:660
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:567
+#: includes/class-reseller-intent-admin.php:664
 msgid "Delete all tracked data and settings when the plugin is uninstalled"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:569
+#: includes/class-reseller-intent-admin.php:666
 msgid "Irreversible at uninstall time. Off by default so your history survives a reinstall."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:576
+#: includes/class-reseller-intent-admin.php:673
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:643
+#: includes/class-reseller-intent-admin.php:740
 msgid "Copied"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:644
+#: includes/class-reseller-intent-admin.php:741
 msgid "Click to copy"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:665
+#: includes/class-reseller-intent-admin.php:762
 msgid "Copied!"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:666
+#: includes/class-reseller-intent-admin.php:763
 msgid "Nothing to show yet."
 msgstr ""
 
 #. translators: %s: product family name; text placed before the price for range and cheapest modes
-#: includes/class-reseller-intent-admin.php:669
+#: includes/class-reseller-intent-admin.php:766
 #, php-format
 msgid "%s from"
 msgstr ""
 
 #. translators: %s: product family name; text placed before the price for highest mode
-#: includes/class-reseller-intent-admin.php:671
+#: includes/class-reseller-intent-admin.php:768
 #, php-format
 msgid "%s up to"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:672
+#: includes/class-reseller-intent-admin.php:769
 msgid "per month"
 msgstr ""
 
 #. translators: %s: human readable time difference
-#: includes/class-reseller-intent-admin.php:951
+#: includes/class-reseller-intent-admin.php:1049
 #, php-format
 msgid "Last event %s ago"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:952
+#: includes/class-reseller-intent-admin.php:1052
 msgid "No events yet"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:1020
+#: includes/class-reseller-intent-admin.php:1120
 msgid "You are not allowed to export data."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:1084
+#: includes/class-reseller-intent-admin.php:1184
 msgid "You are not allowed to clear data."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:1275
+#: includes/class-reseller-intent-admin.php:1375
 msgid "new"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:1343
+#: includes/class-reseller-intent-admin.php:1443
 msgid "No events in the last 7 days, though older ones are stored. Could be a quiet week. If it is not, Tools then Site Health checks the tracking for you."
 msgstr ""
 
 #. translators: 1: domain or product name, 2: number of times it came up
-#: includes/class-reseller-intent-admin.php:1352
+#: includes/class-reseller-intent-admin.php:1452
 #, php-format
 msgid "Most wanted this week: %1$s, %2$s times."
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:1365
+#: includes/class-reseller-intent-admin.php:1465
 msgid "searches, 7 days"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:1372
+#: includes/class-reseller-intent-admin.php:1472
 msgid "sent to cart"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:1379
+#: includes/class-reseller-intent-admin.php:1479
 msgid "search to cart"
 msgstr ""
 
-#: includes/class-reseller-intent-admin.php:1387
+#: includes/class-reseller-intent-admin.php:1487
 msgid "Open the full dashboard →"
 msgstr ""
 
 #. translators: %s: number of tracked events
-#: includes/class-reseller-intent-adminbar.php:77
+#: includes/class-reseller-intent-adminbar.php:76
 #, php-format
 msgid "Reseller Intent: %s events tracked today"
 msgstr ""
 
 #. translators: %s: number of tracked events
-#: includes/class-reseller-intent-adminbar.php:91
+#: includes/class-reseller-intent-adminbar.php:100
 #, php-format
 msgid "Today: %s tracked"
 msgstr ""
 
 #. translators: %s: a count.
-#: includes/class-reseller-intent-adminbar.php:143
+#: includes/class-reseller-intent-adminbar.php:152
 #, php-format
 msgid "%s domain search"
 msgid_plural "%s domain searches"
@@ -956,7 +959,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a count.
-#: includes/class-reseller-intent-adminbar.php:145
+#: includes/class-reseller-intent-adminbar.php:154
 #, php-format
 msgid "%s picked from results"
 msgid_plural "%s picked from results"
@@ -964,7 +967,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a count.
-#: includes/class-reseller-intent-adminbar.php:147
+#: includes/class-reseller-intent-adminbar.php:156
 #, php-format
 msgid "%s transfer search"
 msgid_plural "%s transfer searches"
@@ -972,7 +975,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a count.
-#: includes/class-reseller-intent-adminbar.php:149
+#: includes/class-reseller-intent-adminbar.php:158
 #, php-format
 msgid "%s cart click"
 msgid_plural "%s cart clicks"
@@ -980,7 +983,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a count.
-#: includes/class-reseller-intent-adminbar.php:151
+#: includes/class-reseller-intent-adminbar.php:160
 #, php-format
 msgid "%s product added"
 msgid_plural "%s products added"
@@ -988,7 +991,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a count.
-#: includes/class-reseller-intent-adminbar.php:153
+#: includes/class-reseller-intent-adminbar.php:162
 #, php-format
 msgid "%s outbound click"
 msgid_plural "%s outbound clicks"
@@ -1185,7 +1188,7 @@ msgstr ""
 msgid "Kept forever because no retention window is set."
 msgstr ""
 
-#: includes/class-reseller-intent-reports.php:1101
+#: includes/class-reseller-intent-reports.php:1102
 msgid "Home"
 msgstr ""
 
@@ -1251,410 +1254,410 @@ msgstr ""
 msgid "This site records anonymous statistics about domain name searches made in the search box: the searched name, whether it was available, the country-level region, the device type (mobile or desktop) and the page it happened on. No IP addresses, no names, no accounts and no cookies are stored, and single visitors cannot be identified or tracked over time. The data is kept only to understand which domains people look for."
 msgstr ""
 
-#: assets/js/admin.js:35
+#: assets/js/admin.js:66
 msgid "7d"
 msgstr ""
 
-#: assets/js/admin.js:36
+#: assets/js/admin.js:67
 msgid "30d"
 msgstr ""
 
-#: assets/js/admin.js:37
+#: assets/js/admin.js:68
 msgid "90d"
 msgstr ""
 
-#: assets/js/admin.js:73
-#: assets/js/admin.js:429
+#: assets/js/admin.js:104
+#: assets/js/admin.js:507
 msgid "Search vs Cart Trend"
 msgstr ""
 
-#: assets/js/admin.js:74
-#: assets/js/admin.js:452
+#: assets/js/admin.js:105
+#: assets/js/admin.js:530
 msgid "Searched TLDs"
 msgstr ""
 
-#: assets/js/admin.js:75
-#: assets/js/admin.js:471
+#: assets/js/admin.js:106
+#: assets/js/admin.js:549
 msgid "Repeat Demand"
 msgstr ""
 
-#: assets/js/admin.js:76
-#: assets/js/admin.js:508
+#: assets/js/admin.js:107
+#: assets/js/admin.js:586
 msgid "Carted Domains"
 msgstr ""
 
-#: assets/js/admin.js:77
-#: assets/js/admin.js:534
+#: assets/js/admin.js:108
+#: assets/js/admin.js:612
 msgid "Search by Page"
 msgstr ""
 
-#: assets/js/admin.js:78
-#: assets/js/admin.js:579
+#: assets/js/admin.js:109
+#: assets/js/admin.js:657
 msgid "Added Products"
 msgstr ""
 
-#: assets/js/admin.js:79
-#: assets/js/admin.js:597
+#: assets/js/admin.js:110
+#: assets/js/admin.js:675
 msgid "Transfer Searches"
 msgstr ""
 
-#: assets/js/admin.js:80
-#: assets/js/admin.js:626
+#: assets/js/admin.js:111
+#: assets/js/admin.js:704
 msgid "Outbound Clicks"
 msgstr ""
 
-#: assets/js/admin.js:81
-#: assets/js/admin.js:650
+#: assets/js/admin.js:112
+#: assets/js/admin.js:728
 msgid "Top Countries"
 msgstr ""
 
-#: assets/js/admin.js:82
-#: assets/js/admin.js:728
+#: assets/js/admin.js:113
+#: assets/js/admin.js:806
 msgid "Recent Searches"
 msgstr ""
 
-#: assets/js/admin.js:109
+#: assets/js/admin.js:140
 msgid "Last hour"
 msgstr ""
 
-#: assets/js/admin.js:110
+#: assets/js/admin.js:141
 msgid "Last 24 hours"
 msgstr ""
 
-#: assets/js/admin.js:111
+#: assets/js/admin.js:142
 msgid "Last 7 days"
 msgstr ""
 
-#: assets/js/admin.js:112
+#: assets/js/admin.js:143
 msgid "Last 30 days"
 msgstr ""
 
-#: assets/js/admin.js:113
+#: assets/js/admin.js:144
 msgid "Last 6 months"
 msgstr ""
 
-#: assets/js/admin.js:114
+#: assets/js/admin.js:145
 msgid "Last year"
 msgstr ""
 
-#: assets/js/admin.js:115
-#: assets/js/admin.js:142
+#: assets/js/admin.js:146
+#: assets/js/admin.js:173
 msgid "All time"
 msgstr ""
 
-#: assets/js/admin.js:147
+#: assets/js/admin.js:178
 msgid "New"
 msgstr ""
 
-#: assets/js/admin.js:161
+#: assets/js/admin.js:192
 msgid "vs previous period"
 msgstr ""
 
-#: assets/js/admin.js:173
+#: assets/js/admin.js:204
 msgid "Nothing on this page in this range. Choose All pages to compare."
 msgstr ""
 
 #. translators: 1: number of listed rows, 2: total number of rows
-#: assets/js/admin.js:234
-#: assets/js/admin.js:719
+#: assets/js/admin.js:265
+#: assets/js/admin.js:797
 #, js-format
 msgid "%1$s of %2$s. Export has everything."
 msgstr ""
 
-#: assets/js/admin.js:274
+#: assets/js/admin.js:305
 msgid "Previous page"
 msgstr ""
 
-#: assets/js/admin.js:276
+#: assets/js/admin.js:307
 msgid "Next page"
 msgstr ""
 
-#: assets/js/admin.js:363
+#: assets/js/admin.js:440
 msgid "No activity yet."
 msgstr ""
 
-#: assets/js/admin.js:366
+#: assets/js/admin.js:443
 msgid "Search vs cart trend chart"
 msgstr ""
 
-#: assets/js/admin.js:389
+#: assets/js/admin.js:466
 msgid "Domain Searches"
 msgstr ""
 
-#: assets/js/admin.js:389
+#: assets/js/admin.js:466
 msgid "Every search run in the domain search box during the period."
 msgstr ""
 
-#: assets/js/admin.js:390
+#: assets/js/admin.js:467
 msgid "Repeat Searches"
 msgstr ""
 
-#: assets/js/admin.js:390
+#: assets/js/admin.js:467
 msgid "Searches for a name already searched before in this period."
 msgstr ""
 
-#: assets/js/admin.js:391
+#: assets/js/admin.js:468
 msgid "Cart Clicks"
 msgstr ""
 
-#: assets/js/admin.js:391
+#: assets/js/admin.js:468
 msgid "Presses of Continue to cart in the domain search widget."
 msgstr ""
 
-#: assets/js/admin.js:392
+#: assets/js/admin.js:469
 msgid "Domains Sent to Cart"
 msgstr ""
 
-#: assets/js/admin.js:392
+#: assets/js/admin.js:469
 msgid "Names still selected when Continue was pressed. Unticked or abandoned names are not counted."
 msgstr ""
 
-#: assets/js/admin.js:393
+#: assets/js/admin.js:470
 msgid "Avg per Cart Click"
 msgstr ""
 
-#: assets/js/admin.js:393
+#: assets/js/admin.js:470
 msgid "Domains sent to cart divided by cart clicks."
 msgstr ""
 
-#: assets/js/admin.js:394
+#: assets/js/admin.js:471
 msgid "Search → Cart Rate"
 msgstr ""
 
-#: assets/js/admin.js:394
+#: assets/js/admin.js:471
 msgid "Cart clicks as a share of all searches. Compare against your own past periods."
 msgstr ""
 
-#: assets/js/admin.js:417
+#: assets/js/admin.js:495
 msgid "How often the searched name was free to register."
 msgstr ""
 
-#: assets/js/admin.js:418
-#: assets/js/admin.js:689
+#: assets/js/admin.js:496
+#: assets/js/admin.js:767
 msgid "Available"
 msgstr ""
 
-#: assets/js/admin.js:422
+#: assets/js/admin.js:500
 msgid "Share of searches made on a phone."
 msgstr ""
 
-#: assets/js/admin.js:423
+#: assets/js/admin.js:501
 msgid "Mobile"
 msgstr ""
 
-#: assets/js/admin.js:430
+#: assets/js/admin.js:508
 msgid "Daily activity in this range."
 msgstr ""
 
-#: assets/js/admin.js:430
+#: assets/js/admin.js:508
 msgid "Monthly activity, all time."
 msgstr ""
 
-#: assets/js/admin.js:436
-#: assets/js/admin.js:454
-#: assets/js/admin.js:473
-#: assets/js/admin.js:543
-#: assets/js/admin.js:600
-#: assets/js/admin.js:652
+#: assets/js/admin.js:514
+#: assets/js/admin.js:532
+#: assets/js/admin.js:551
+#: assets/js/admin.js:621
+#: assets/js/admin.js:678
+#: assets/js/admin.js:730
 msgid "Searches"
 msgstr ""
 
-#: assets/js/admin.js:437
+#: assets/js/admin.js:515
 msgid "Cart clicks"
 msgstr ""
 
-#: assets/js/admin.js:453
+#: assets/js/admin.js:531
 msgid "Which extensions people look for."
 msgstr ""
 
-#: assets/js/admin.js:454
+#: assets/js/admin.js:532
 msgid "TLD"
 msgstr ""
 
-#: assets/js/admin.js:457
+#: assets/js/admin.js:535
 msgid "No searches yet. Every search adds its TLD here."
 msgstr ""
 
 #. translators: %s: number of TLDs
-#: assets/js/admin.js:461
+#: assets/js/admin.js:539
 #, js-format
 msgid "%s TLD"
 msgid_plural "%s TLDs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:472
+#: assets/js/admin.js:550
 msgid "Domains searched 2+ times, buyers circling."
 msgstr ""
 
-#: assets/js/admin.js:473
-#: assets/js/admin.js:510
-#: assets/js/admin.js:599
-#: assets/js/admin.js:730
+#: assets/js/admin.js:551
+#: assets/js/admin.js:588
+#: assets/js/admin.js:677
+#: assets/js/admin.js:808
 msgid "Domain"
 msgstr ""
 
-#: assets/js/admin.js:476
+#: assets/js/admin.js:554
 msgid "Quiet so far. When a visitor searches the same name twice, it lands here, a buyer circling."
 msgstr ""
 
 #. translators: %s: number of repeated domains
-#: assets/js/admin.js:480
+#: assets/js/admin.js:558
 #, js-format
 msgid "%s repeat"
 msgid_plural "%s repeats"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:509
+#: assets/js/admin.js:587
 msgid "What shoppers sent to cart."
 msgstr ""
 
-#: assets/js/admin.js:510
+#: assets/js/admin.js:588
 msgid "Sent"
 msgstr ""
 
-#: assets/js/admin.js:513
+#: assets/js/admin.js:591
 msgid "Cart clicks will land here. Tracking is live, watch the Last event chip up top."
 msgstr ""
 
 #. translators: %s: number of domains
-#: assets/js/admin.js:518
-#: assets/js/admin.js:606
+#: assets/js/admin.js:596
+#: assets/js/admin.js:684
 #, js-format
 msgid "%s domain"
 msgid_plural "%s domains"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:541
+#: assets/js/admin.js:619
 msgid "Where each search and cart click happened. This panel keeps comparing all pages."
 msgstr ""
 
-#: assets/js/admin.js:542
+#: assets/js/admin.js:620
 msgid "Where each search and cart click happened."
 msgstr ""
 
-#: assets/js/admin.js:543
+#: assets/js/admin.js:621
 msgid "Page"
 msgstr ""
 
-#: assets/js/admin.js:543
+#: assets/js/admin.js:621
 msgid "Carts"
 msgstr ""
 
-#: assets/js/admin.js:546
+#: assets/js/admin.js:624
 msgid "Once searches come in, you will see which page they happen on."
 msgstr ""
 
 #. translators: %s: number of pages
-#: assets/js/admin.js:548
+#: assets/js/admin.js:626
 #, js-format
 msgid "%s page"
 msgid_plural "%s pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:580
+#: assets/js/admin.js:658
 msgid "Hosting, email and SSL sent to cart, by product ID."
 msgstr ""
 
-#: assets/js/admin.js:581
+#: assets/js/admin.js:659
 msgid "Product"
 msgstr ""
 
-#: assets/js/admin.js:582
+#: assets/js/admin.js:660
 msgid "Adds"
 msgstr ""
 
-#: assets/js/admin.js:586
+#: assets/js/admin.js:664
 msgid "No product added to cart yet."
 msgstr ""
 
 #. translators: %s: number of products
-#: assets/js/admin.js:588
+#: assets/js/admin.js:666
 #, js-format
 msgid "%s product"
 msgid_plural "%s products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:598
+#: assets/js/admin.js:676
 msgid "Domains people already own and want to move to you."
 msgstr ""
 
-#: assets/js/admin.js:604
+#: assets/js/admin.js:682
 msgid "No transfer search yet."
 msgstr ""
 
-#: assets/js/admin.js:620
+#: assets/js/admin.js:698
 msgid "View cart"
 msgstr ""
 
-#: assets/js/admin.js:621
+#: assets/js/admin.js:699
 msgid "Sign in"
 msgstr ""
 
-#: assets/js/admin.js:622
+#: assets/js/admin.js:700
 msgid "Support call"
 msgstr ""
 
-#: assets/js/admin.js:627
+#: assets/js/admin.js:705
 msgid "Links that hand the visitor on, from the cart, sign in and support number."
 msgstr ""
 
-#: assets/js/admin.js:628
+#: assets/js/admin.js:706
 msgid "Link"
 msgstr ""
 
-#: assets/js/admin.js:628
+#: assets/js/admin.js:706
 msgid "Clicks"
 msgstr ""
 
-#: assets/js/admin.js:631
+#: assets/js/admin.js:709
 msgid "No clicks on these yet."
 msgstr ""
 
 #. translators: %s: number of clicks
-#: assets/js/admin.js:633
+#: assets/js/admin.js:711
 #, js-format
 msgid "%s click"
 msgid_plural "%s clicks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:651
+#: assets/js/admin.js:729
 msgid "Searches by visitor country (edge geo header)."
 msgstr ""
 
-#: assets/js/admin.js:652
+#: assets/js/admin.js:730
 msgid "Country"
 msgstr ""
 
-#: assets/js/admin.js:655
+#: assets/js/admin.js:733
 msgid "No country data yet. Your host/CDN needs to send a geo header (e.g. Cloudflare’s CF-IPCountry)."
 msgstr ""
 
-#: assets/js/admin.js:657
+#: assets/js/admin.js:735
 msgid "Searches by country"
 msgstr ""
 
-#: assets/js/admin.js:687
+#: assets/js/admin.js:765
 msgid "Transfer"
 msgstr ""
 
-#: assets/js/admin.js:691
+#: assets/js/admin.js:769
 msgid "Registered"
 msgstr ""
 
 #. translators: %s: what the visitor typed, e.g. "shifteq"
-#: assets/js/admin.js:703
+#: assets/js/admin.js:781
 #, js-format
 msgid "typed %s"
 msgstr ""
 
 #. translators: 1: number of listed searches, 2: timezone label
-#: assets/js/admin.js:711
+#: assets/js/admin.js:789
 #, js-format
 msgid "Latest %1$s search in this range (%2$s), transfers included. Use Export for full data."
 msgid_plural "Latest %1$s searches in this range (%2$s), transfers included. Use Export for full data."
@@ -1662,169 +1665,169 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of searches
-#: assets/js/admin.js:722
+#: assets/js/admin.js:800
 #, js-format
 msgid "%s search"
 msgid_plural "%s searches"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:730
+#: assets/js/admin.js:808
 msgid "Result"
 msgstr ""
 
-#: assets/js/admin.js:730
+#: assets/js/admin.js:808
 msgid "Device"
 msgstr ""
 
-#: assets/js/admin.js:730
+#: assets/js/admin.js:808
 msgid "Searched At"
 msgstr ""
 
-#: assets/js/admin.js:733
+#: assets/js/admin.js:811
 msgid "Nothing matches that filter."
 msgstr ""
 
-#: assets/js/admin.js:733
+#: assets/js/admin.js:811
 msgid "No searches in this range."
 msgstr ""
 
 #. translators: %s: number of listed searches
-#: assets/js/admin.js:740
+#: assets/js/admin.js:818
 #, js-format
 msgid "Filter these %s..."
 msgstr ""
 
-#: assets/js/admin.js:741
+#: assets/js/admin.js:819
 msgid "Filter recent searches"
 msgstr ""
 
-#: assets/js/admin.js:816
-#: assets/js/admin.js:819
-#: assets/js/admin.js:841
-#: assets/js/admin.js:1088
+#: assets/js/admin.js:894
+#: assets/js/admin.js:897
+#: assets/js/admin.js:919
+#: assets/js/admin.js:1166
 msgid "Clear data"
 msgstr ""
 
-#: assets/js/admin.js:820
+#: assets/js/admin.js:898
 msgid "Delete tracked events from the selected time window. There is no undo."
 msgstr ""
 
-#: assets/js/admin.js:821
+#: assets/js/admin.js:899
 msgid "Time window"
 msgstr ""
 
-#: assets/js/admin.js:833
+#: assets/js/admin.js:911
 msgid "No events in this window."
 msgstr ""
 
 #. translators: %s: number of events
-#: assets/js/admin.js:833
+#: assets/js/admin.js:911
 #, js-format
 msgid "%s event will be permanently deleted."
 msgid_plural "%s events will be permanently deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:836
+#: assets/js/admin.js:914
 msgid "Cancel"
 msgstr ""
 
-#: assets/js/admin.js:920
-#: assets/js/admin.js:925
+#: assets/js/admin.js:998
+#: assets/js/admin.js:1003
 msgid "Could not load dashboard data."
 msgstr ""
 
-#: assets/js/admin.js:964
+#: assets/js/admin.js:1042
 msgid "No events matched that window."
 msgstr ""
 
 #. translators: %s: number of events
-#: assets/js/admin.js:964
+#: assets/js/admin.js:1042
 #, js-format
 msgid "%s event deleted."
 msgid_plural "%s events deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin.js:1051
+#: assets/js/admin.js:1129
 msgid "Loading"
 msgstr ""
 
-#: assets/js/admin.js:1059
+#: assets/js/admin.js:1137
 msgid "No recent events. Check that the search widget is live and tracking is not blocked."
 msgstr ""
 
-#: assets/js/admin.js:1063
+#: assets/js/admin.js:1141
 msgid "Custom"
 msgstr ""
 
-#: assets/js/admin.js:1074
+#: assets/js/admin.js:1152
 msgid "Filter by page"
 msgstr ""
 
-#: assets/js/admin.js:1075
+#: assets/js/admin.js:1153
 msgid "Every panel follows this page filter. Search by Page keeps comparing all pages."
 msgstr ""
 
-#: assets/js/admin.js:1077
+#: assets/js/admin.js:1155
 msgid "All pages"
 msgstr ""
 
-#: assets/js/admin.js:1085
+#: assets/js/admin.js:1163
 msgid "Export CSV"
 msgstr ""
 
-#: assets/js/admin.js:1085
+#: assets/js/admin.js:1163
 msgid "CSV"
 msgstr ""
 
-#: assets/js/admin.js:1086
+#: assets/js/admin.js:1164
 msgid "Export JSON"
 msgstr ""
 
-#: assets/js/admin.js:1086
+#: assets/js/admin.js:1164
 msgid "JSON"
 msgstr ""
 
-#: assets/js/admin.js:1094
+#: assets/js/admin.js:1172
 msgid "Choose which panels to show"
 msgstr ""
 
-#: assets/js/admin.js:1096
+#: assets/js/admin.js:1174
 msgid "Panels"
 msgstr ""
 
-#: assets/js/admin.js:1097
+#: assets/js/admin.js:1175
 msgid "Visible panels"
 msgstr ""
 
-#: assets/js/admin.js:1116
+#: assets/js/admin.js:1194
 msgid "nothing yet"
 msgstr ""
 
-#: assets/js/admin.js:1125
+#: assets/js/admin.js:1203
 msgid "From"
 msgstr ""
 
-#: assets/js/admin.js:1128
+#: assets/js/admin.js:1206
 msgid "To"
 msgstr ""
 
-#: assets/js/admin.js:1135
+#: assets/js/admin.js:1213
 msgid "Apply"
 msgstr ""
 
-#: assets/js/admin.js:1139
+#: assets/js/admin.js:1217
 msgid "Clearing data failed."
 msgstr ""
 
 #. translators: %s: number of events
-#: assets/js/admin.js:1141
+#: assets/js/admin.js:1219
 #, js-format
 msgid "%s legacy events imported."
 msgstr ""
 
-#: assets/js/admin.js:1149
+#: assets/js/admin.js:1227
 msgid "Loading..."
 msgstr ""

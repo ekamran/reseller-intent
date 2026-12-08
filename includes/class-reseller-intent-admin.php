@@ -59,16 +59,69 @@ final class Reseller_Intent_Admin {
 	const MARK_PATH = 'M0.000,40.172 L0.000,19.578 C0.000,16.136 1.836,12.956 4.817,11.235 C9.510,8.526 16.603,4.430 21.295,1.721 C24.276,0.000 27.949,0.000 30.930,1.721 C35.622,4.430 42.716,8.526 47.408,11.235 C50.389,12.956 52.225,16.136 52.225,19.578 L52.225,38.606 C52.225,42.048 50.389,45.228 47.408,46.949 C42.716,49.658 35.622,53.754 30.930,56.463 C27.949,58.184 24.276,58.184 21.295,56.463 C14.645,52.623 3.461,46.166 3.461,46.166 L22.652,35.086 L22.652,44.991 L29.573,44.991 L29.573,35.086 L38.151,40.038 L41.612,34.044 L33.034,29.092 L41.612,24.140 L38.151,18.146 L29.573,23.098 L29.573,13.193 L22.652,13.193 L22.652,23.098 L14.074,18.146 L10.614,24.140 L19.191,29.092 L0.000,40.172 Z';
 
 	/**
-	 * Menu glyph: the brand mark in a neutral fill-only path so WordPress
-	 * repaints it to match the active admin color scheme (svg-painter
-	 * skips strokes and gradients).
+	 * The menu icon's name on WordPress 7.2 and later.
+	 */
+	const MENU_ICON = 'reseller-intent/mark';
+
+	/**
+	 * Menu glyph. WordPress 7.2 and later draw menu icons inline in the
+	 * text color, so the mark goes in as an icon of its own, registered in
+	 * a private collection that stays out of the editor's icon picker.
+	 * Earlier versions get the mark in a neutral fill-only path so
+	 * WordPress repaints it to match the active admin color scheme
+	 * (svg-painter skips strokes and gradients).
 	 */
 	private static function menu_icon() {
+		/*
+		 * wp_is_valid_icon_name() marks 7.2, where menus take icon names.
+		 * The other two arrived in 7.1, so they are named too, for tools
+		 * that check each call against the plugin's minimum WordPress.
+		 */
+		if ( function_exists( 'wp_is_valid_icon_name' )
+			&& function_exists( 'wp_register_icon_collection' )
+			&& function_exists( 'wp_register_icon' )
+			&& self::register_menu_icon()
+		) {
+			return self::MENU_ICON;
+		}
+
 		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52.225 58.184">'
 			. '<path fill="#a7aaad" fill-rule="evenodd" d="' . self::MARK_PATH . '"/>'
 			. '</svg>';
 
 		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- standard WP menu icon data URI.
+	}
+
+	/**
+	 * Registers the outline mark once per request. The menu is built once,
+	 * so this runs once; the flag keeps a second call from registering
+	 * the collection twice.
+	 *
+	 * @return bool Whether the icon is available.
+	 */
+	private static function register_menu_icon() {
+		static $registered = null;
+
+		if ( null === $registered ) {
+			wp_register_icon_collection(
+				'reseller-intent',
+				array(
+					'label'  => __( 'Reseller Intent', 'reseller-intent' ),
+					'public' => false,
+				)
+			);
+			// The mark at 18px in a 24px box, the size core's own menu icons draw at.
+			$registered = wp_register_icon(
+				self::MENU_ICON,
+				array(
+					'label'   => __( 'Reseller Intent', 'reseller-intent' ),
+					'content' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12.68 -9.70 77.58 77.58" width="24" height="24" style="fill: currentColor">'
+						. '<path d="' . self::MARK_PATH . '"/></svg>',
+				)
+			);
+		}
+
+		return $registered;
 	}
 
 	public function register_admin_menu() {
@@ -119,6 +172,50 @@ final class Reseller_Intent_Admin {
 			. '<svg viewBox="0 0 52.225 58.184" width="16" height="18">'
 			. '<path fill="#fff" fill-rule="evenodd" d="' . self::MARK_PATH . '"/>'
 			. '</svg></span>';
+	}
+
+	/**
+	 * A Reseller Store product's title from its catalog id, such as
+	 * "cPanel Economy" for cpanel-economy. Falls back to the id when no
+	 * imported product carries it.
+	 *
+	 * @param string $product_id Catalog id as tracked.
+	 * @return string
+	 */
+	private static function product_title( $product_id ) {
+		$ids = get_posts(
+			array(
+				'post_type'      => 'reseller_product',
+				'post_status'    => 'publish',
+				'meta_key'       => 'rstore_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one lookup per dashboard view.
+				'meta_value'     => $product_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- one lookup per dashboard view.
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'no_found_rows'  => true,
+			)
+		);
+
+		$title = $ids ? (string) get_post_field( 'post_title', (int) $ids[0], 'raw' ) : '';
+
+		return '' !== $title ? $title : $product_id;
+	}
+
+	/**
+	 * Outline icons from the WordPress icon library (GPL-2.0-or-later), the
+	 * set WordPress 7.2 draws its admin with. Bundled so every supported
+	 * version shows the same ones. Static markup, no input.
+	 *
+	 * @param string $name chevron-right or close.
+	 * @return string
+	 */
+	private static function icon( $name ) {
+		$paths = array(
+			'chevron-right' => 'M10 6.5L15 12L10 17.5',
+			'close'         => 'M5 19L19 5M19 19L5 5',
+		);
+
+		return '<svg class="rintent-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">'
+			. '<path d="' . $paths[ $name ] . '"/></svg>';
 	}
 
 	/**
@@ -308,14 +405,14 @@ final class Reseller_Intent_Admin {
 								<?php wp_nonce_field( 'rintent_save_numbers' ); ?>
 								<div class="rintent-numbers-scroll">
 								<table id="rintent-support-rows">
-									<thead><tr><th><?php esc_html_e( 'Label', 'reseller-intent' ); ?></th><th><?php esc_html_e( 'Phone number', 'reseller-intent' ); ?></th><th><?php esc_html_e( 'Countries', 'reseller-intent' ); ?></th><th></th></tr></thead>
+									<thead><tr><th><?php esc_html_e( 'Label', 'reseller-intent' ); ?></th><th><?php esc_html_e( 'Phone number', 'reseller-intent' ); ?></th><th><?php esc_html_e( 'Countries', 'reseller-intent' ); ?></th><th><span class="screen-reader-text"><?php esc_html_e( 'Remove row', 'reseller-intent' ); ?></span></th></tr></thead>
 									<tbody>
 										<?php foreach ( Reseller_Intent_Phone::numbers() as $support_entry ) : ?>
 											<tr>
 												<td><input type="text" name="support_label[]" aria-label="<?php esc_attr_e( 'Support entry label', 'reseller-intent' ); ?>" value="<?php echo esc_attr( $support_entry['label'] ); ?>" placeholder="<?php esc_attr_e( 'US Support', 'reseller-intent' ); ?>" /></td>
 												<td><input type="text" name="support_number[]" aria-label="<?php esc_attr_e( 'Support phone number', 'reseller-intent' ); ?>" value="<?php echo esc_attr( $support_entry['number'] ); ?>" placeholder="+1-480-000-0000" /></td>
 												<td><input type="text" name="support_countries[]" aria-label="<?php esc_attr_e( 'Country codes for this number', 'reseller-intent' ); ?>" value="<?php echo esc_attr( implode( ',', (array) $support_entry['countries'] ) ); ?>" placeholder="<?php esc_attr_e( 'empty = default', 'reseller-intent' ); ?>" /></td>
-												<td><button type="button" class="rintent-support-remove" aria-label="<?php esc_attr_e( 'Remove row', 'reseller-intent' ); ?>">&times;</button></td>
+												<td><button type="button" class="rintent-support-remove" aria-label="<?php esc_attr_e( 'Remove row', 'reseller-intent' ); ?>"><?php echo self::icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG markup built above. ?></button></td>
 											</tr>
 										<?php endforeach; ?>
 									</tbody>
@@ -478,7 +575,7 @@ final class Reseller_Intent_Admin {
 								<input type="text" id="rintent-accent-dark" name="accent_dark" class="rintent-colorpicker" value="<?php echo esc_attr( Reseller_Intent_Settings::accent_dark_color() ); ?>" <?php disabled( ! $accent_dark_custom ); ?> />
 
 							<details class="rintent-theming-ref">
-								<summary><?php esc_html_e( 'Theming reference: CSS classes and variables', 'reseller-intent' ); ?></summary>
+								<summary><?php echo self::icon( 'chevron-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG markup built above. ?><?php esc_html_e( 'Theming reference: CSS classes and variables', 'reseller-intent' ); ?></summary>
 								<p class="description"><?php esc_html_e( 'Target these from your theme or Additional CSS to restyle any part of the widget.', 'reseller-intent' ); ?></p>
 								<p class="description"><strong><?php esc_html_e( 'Set the variables, not the classes, wherever you can.', 'reseller-intent' ); ?></strong> <?php esc_html_e( 'A variable wins on its own. Targeting a class needs !important, because the style pack has to outrank themes that reach the same buttons through selectors like button:not(:hover):not(:active).', 'reseller-intent' ); ?></p>
 								<p class="description"><code>body{--rintent-radius:0;--rintent-accent:#0f766e;}</code></p>
@@ -947,8 +1044,11 @@ final class Reseller_Intent_Admin {
 			'bounded'      => $bounded,
 			'lastEvent'    => array(
 				'ago'   => $last['ts']
-					/* translators: %s: human readable time difference */
-					? sprintf( __( 'Last event %s ago', 'reseller-intent' ), human_time_diff( $last['ts'], strtotime( current_time( 'mysql' ) ) ) )
+					? sprintf(
+						/* translators: %s: human readable time difference */
+						__( 'Last event %s ago', 'reseller-intent' ),
+						human_time_diff( $last['ts'], strtotime( current_time( 'mysql' ) ) )
+					)
 					: __( 'No events yet', 'reseller-intent' ),
 				'stale' => $last['stale'],
 			),
@@ -1350,7 +1450,7 @@ final class Reseller_Intent_Admin {
 				sprintf(
 					/* translators: 1: domain or product name, 2: number of times it came up */
 					esc_html__( 'Most wanted this week: %1$s, %2$s times.', 'reseller-intent' ),
-					'<strong>' . esc_html( $lead->label ) . '</strong>',
+					'<strong>' . esc_html( ! empty( $lead->product ) ? self::product_title( (string) $lead->label ) : (string) $lead->label ) . '</strong>',
 					esc_html( number_format_i18n( (int) $lead->hits ) )
 				)
 			);

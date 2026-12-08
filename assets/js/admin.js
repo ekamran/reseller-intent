@@ -29,6 +29,37 @@
 			+ parseInt(hex.slice(4, 6), 16) + ',' + alpha + ')';
 	}
 
+	/*
+	 * Outline icons from the WordPress icon library (GPL-2.0-or-later), the
+	 * set WordPress 7.2 draws its admin with. Bundled here so every
+	 * supported WordPress version shows the same ones.
+	 */
+	var ICONS = {
+		help: [
+			'M9.75 10.25C9.75 9.00736 10.7574 8 12 8C13.2426 8 14.25 9.00736 14.25 10.25C14.25 11.4083 13.3748 12.3621 12.2496 12.4863C12.1124 12.5015 12 12.6119 12 12.75V14M12 15V16.5',
+			'M19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12Z'
+		],
+		chevronLeft: [ 'M13.5 8.5L10.5 12L13.5 15.5' ],
+		chevronRight: [ 'M10.5 8.5L13.5 12L10.5 15.5' ]
+	};
+
+	function icon(name, size) {
+		return el('svg', {
+			className: 'ri-icon',
+			viewBox: '0 0 24 24',
+			width: size,
+			height: size,
+			fill: 'none',
+			stroke: 'currentColor',
+			strokeWidth: 1.5,
+			strokeLinejoin: 'round',
+			'aria-hidden': 'true',
+			focusable: 'false'
+		}, ICONS[name].map(function(d, i) {
+			return el('path', { key: i, d: d });
+		}));
+	}
+
 	var TZ_LABEL = (window.resellerIntentAdmin && resellerIntentAdmin.tzLabel) || '';
 
 	var RANGES = [
@@ -271,9 +302,9 @@
 			el('footer', { className: 'ri-panel-foot' },
 				el('span', { className: 'ri-foot-label' }, footLabel),
 				el('span', { className: 'ri-pager' },
-					el('button', { className: 'ri-page-btn', disabled: page <= 1, 'aria-label': __( 'Previous page', 'reseller-intent' ), onClick: function() { setPage(Math.max(1, page - 1)); } }, '‹'),
+					el('button', { className: 'ri-page-btn', disabled: page <= 1, 'aria-label': __( 'Previous page', 'reseller-intent' ), onClick: function() { setPage(Math.max(1, page - 1)); } }, icon('chevronLeft', 20)),
 					el('span', { className: 'ri-pager-state' }, extra.loading ? '…' : fmt(page) + ' / ' + fmt(totalPages)),
-					el('button', { className: 'ri-page-btn', disabled: !canNext || extra.loading, 'aria-label': __( 'Next page', 'reseller-intent' ), onClick: goNext }, '›')
+					el('button', { className: 'ri-page-btn', disabled: !canNext || extra.loading, 'aria-label': __( 'Next page', 'reseller-intent' ), onClick: goNext }, icon('chevronRight', 20))
 				)
 			)
 		);
@@ -281,13 +312,55 @@
 
 	/* ---------- Trend chart (pure SVG) ---------- */
 
+	/*
+	 * The size an element is drawn at, kept current as the layout changes.
+	 * Zero until the first measurement, and on browsers without
+	 * ResizeObserver.
+	 */
+	function useBoxSize() {
+		// A callback ref, so the observer follows the element even when it
+		// first appears after the empty state.
+		var _n = useState(null), node = _n[0], setNode = _n[1];
+		var _b = useState({ w: 0, h: 0 }), box = _b[0], setBox = _b[1];
+
+		useEffect(function() {
+			if (!node || typeof window.ResizeObserver === 'undefined') {
+				return;
+			}
+			var observer = new window.ResizeObserver(function(entries) {
+				var rect = entries[0].contentRect;
+				var w = Math.round(rect.width);
+				var h = Math.round(rect.height);
+				setBox(function(prev) {
+					return prev.w === w && prev.h === h ? prev : { w: w, h: h };
+				});
+			});
+			observer.observe(node);
+			return function() { observer.disconnect(); };
+		}, [node]);
+
+		return { ref: setNode, w: box.w, h: box.h };
+	}
+
 	function TrendChart(props) {
 		var labels = props.labels || [];
 		var searches = props.searches || [];
 		var carts = props.carts || [];
-		var W = 640;
+
+		/*
+		 * Wide panels draw a fixed 640 by 260 picture scaled to fit. Below
+		 * 560px that scaling shrank the labels to a few pixels and left the
+		 * panel half empty, so a narrow panel draws at its real width
+		 * instead. The height stays 260 and is never measured: the panel
+		 * body grows with the chart, so reading the height back would let
+		 * the chart keep whatever height it once had.
+		 */
+		var box = useBoxSize();
+		var narrow = box.w > 0 && box.w < 560;
+		var W = narrow ? box.w : 640;
 		var H = 260;
-		var padX = 36;
+		var fontSize = narrow ? 11 : 9;
+		var padX = narrow ? 30 : 36;
 		var padY = 14;
 		var plotW = W - padX - 10;
 		var plotH = H - padY - 32;
@@ -318,8 +391,8 @@
 		});
 
 		var yLabels = [
-			el('text', { key: 'ymax', x: padX - 6, y: padY + 4, fontSize: 9, textAnchor: 'end', fill: '#6d7585' }, fmt(maxVal)),
-			el('text', { key: 'y0', x: padX - 6, y: padY + plotH + 3, fontSize: 9, textAnchor: 'end', fill: '#6d7585' }, '0')
+			el('text', { key: 'ymax', x: padX - 6, y: padY + 4, fontSize: fontSize, textAnchor: 'end', fill: '#646c7b' }, fmt(maxVal)),
+			el('text', { key: 'y0', x: padX - 6, y: padY + plotH + 3, fontSize: fontSize, textAnchor: 'end', fill: '#646c7b' }, '0')
 		];
 
 		// sparse data renders as a near-invisible sliver, mark the active days
@@ -340,21 +413,25 @@
 			});
 		}
 
-		var labelStep = Math.max(1, Math.floor(n / 6));
+		// About one date per 70px on a narrow panel, six across a wide one.
+		var labelStep = narrow
+			? Math.max(1, Math.ceil(n / Math.max(2, Math.floor(plotW / 70))))
+			: Math.max(1, Math.floor(n / 6));
+		var lastGap = narrow ? 56 : 40;
 		var axisLabels = [];
 		labels.forEach(function(label, i) {
 			var isLast = i === n - 1;
 			if (i % labelStep === 0 || isLast) {
-				if (!isLast && n > 1 && (n - 1 - i) * step < 40) {
+				if (!isLast && n > 1 && (n - 1 - i) * step < lastGap) {
 					return; // avoid overlapping the right-anchored last label
 				}
 				axisLabels.push(el('text', {
 					key: i,
 					x: (padX + i * step).toFixed(1),
 					y: H - 8,
-					fontSize: 9,
+					fontSize: fontSize,
 					textAnchor: isLast ? 'end' : (i === 0 ? 'start' : 'middle'),
-					fill: '#6d7585'
+					fill: '#646c7b'
 				}, label));
 			}
 		});
@@ -363,7 +440,7 @@
 			return el('p', { className: 'ri-empty' }, __( 'No activity yet.', 'reseller-intent' ));
 		}
 
-		return el('svg', { className: 'ri-trend', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': __( 'Search vs cart trend chart', 'reseller-intent' ) },
+		return el('svg', { ref: box.ref, className: 'ri-trend', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': __( 'Search vs cart trend chart', 'reseller-intent' ) },
 			gridLines,
 			el('line', { x1: padX, y1: padY + plotH, x2: padX + plotW, y2: padY + plotH, stroke: '#e4e7ed' }),
 			el('polygon', { points: areaPoints(searches), fill: accentAlpha(0.1) }),
@@ -397,7 +474,8 @@
 		return el('div', { className: 'ri-kpis' }, cards.map(function(card, i) {
 			return el('div', { className: 'ri-kpi', key: i },
 				el('p', { className: 'ri-kpi-label' }, card.label,
-					el('span', { className: 'ri-tip', tabIndex: 0, 'data-tip': card.tip, 'aria-label': card.tip }, '?')
+					// role="img": the chip holds only a hidden icon now, so its label needs a role to be read.
+					el('span', { className: 'ri-tip', role: 'img', tabIndex: 0, 'data-tip': card.tip, 'aria-label': card.tip }, icon('help', 16))
 				),
 				el('p', { className: 'ri-kpi-value' }, card.value),
 				el(DeltaBadge, { current: card.current, previous: card.previous })

@@ -13,7 +13,7 @@
 	--ri-accent-ink: #2C43B8;
 	--ri-ink: #1A222C;
 	--ri-ink-soft: #4a5160;
-	--ri-muted: #6d7585;
+	--ri-muted: #646c7b;
 	--ri-line: #e4e7ed;
 	--ri-surface: #ffffff;
 	--ri-page: #f5f7f8;
@@ -40,14 +40,26 @@
 	margin-right: 18px;
 }
 
+.ri-app {
+	position: relative;
+}
+
 .ri-app.is-loading {
 	pointer-events: none;
 }
 
+/*
+ * Sits in the gap above the header instead of in the flow: a bar that
+ * took space pushed the whole dashboard down on every reload and let it
+ * jump back when the data arrived.
+ */
 .ri-progress {
-	position: relative;
+	position: absolute;
+	top: -8px;
+	left: 0;
+	right: 0;
+	z-index: 2;
 	height: 3px;
-	margin-bottom: 10px;
 	border-radius: 2px;
 	overflow: hidden;
 	background: var(--ri-line);
@@ -211,10 +223,10 @@
 	box-shadow: none;
 }
 
+/* Color only: a bolder face would widen the select and shift the toolbar. */
 .ri-app .ri-page-filter.is-active {
 	border-color: var(--ri-accent);
 	color: var(--ri-accent-ink);
-	font-weight: 600;
 }
 
 /* Plain button, blueprint .btn */
@@ -363,18 +375,21 @@
 }
 
 /* Hover/focus "?" chip on KPI labels; tooltip text lives in data-tip */
+/* Outline icons (help, pager chevrons): drawn in the text color. */
+.ri-icon {
+	display: block;
+	flex: none;
+}
+
 .ri-tip {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 14px;
-	height: 14px;
-	margin-left: 4px;
+	width: 16px;
+	height: 16px;
+	margin-left: 3px;
 	border-radius: 999px;
-	border: 1px solid var(--ri-muted);
 	color: var(--ri-muted);
-	font-size: 9px;
-	font-weight: 650;
 	cursor: help;
 	position: relative;
 	text-transform: none;
@@ -538,7 +553,7 @@
 	justify-content: center;
 	width: 24px;
 	height: 24px;
-	padding: 0 0 2px; /* optical: the arrow glyphs sit low in the font box */
+	padding: 0;
 	border-radius: var(--ri-r-el);
 	border: 1px solid var(--ri-line);
 	background: var(--ri-surface);
@@ -552,6 +567,11 @@
 	border-color: var(--ri-accent-soft-line);
 	background: var(--ri-accent-soft);
 	color: var(--ri-accent-ink);
+}
+
+/* Right to left: previous points right, next points left. */
+.rtl .ri-page-btn .ri-icon {
+	transform: scaleX(-1);
 }
 
 .ri-page-btn:disabled {

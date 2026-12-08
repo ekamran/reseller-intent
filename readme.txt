@@ -2,9 +2,9 @@
 Contributors: ekamran, yusufmudagal, arina01
 Tags: godaddy, godaddy reseller, reseller store, domain reseller, reseller analytics
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,7 +73,7 @@ Yes. Reseller Intent reads the widgets that Reseller Store renders, so it cannot
 
 Reseller Store 2.2.17 up to 3.0.1, and the Continue to cart change coming in 3.0.2 is already covered. On anything older the plugin pauses itself with a notice instead of guessing, and resumes on its own once you update Reseller Store.
 
-PHP 7.4 through 8.5, and WordPress 6.2 or newer. Every release is tested on each of those PHP versions, on the oldest supported WordPress and on the newest one, before it ships.
+PHP 7.4 through 8.6, and WordPress 6.2 or newer. Every release is tested on each of those PHP versions, on the oldest supported WordPress and on the newest one, before it ships.
 
 = Which Reseller Store elements does it cover? =
 
@@ -135,7 +135,7 @@ Nothing is deleted unless you asked for it. Tick the uninstall option in Setting
 10. The WordPress dashboard widget: the week against the week before, and the name people asked for most.
 11. Today's count on the admin bar, with the day's breakdown one hover away.
 12. Recent Searches: result, device and time for every search, with the typed name next to the one the store looked up.
-13. The same reports from WP-CLI: the summary and the abilities list.
+13. The same reports from WP-CLI: top TLDs, recent searches and the abilities list.
 
 == Shortcodes ==
 
@@ -177,9 +177,11 @@ Read-only: `reseller-intent/get-summary`, `get-top-searches`, `get-top-tlds`, `g
 
 One action: `reseller-intent/refresh-tld-prices`.
 
-Inputs take `range`, `from`, `to`, `page` and, for lists, `limit`. All of them need the dashboard permission and return totals, never individual visitors.
+Inputs take `range`, `from`, `to`, `page` and, for lists, `limit`. Every input is optional: with none, a report covers the last 30 days. All of them need the dashboard permission and return totals, never individual visitors.
 
 Over REST, a report runs with GET, for example `/wp-json/wp-abilities/v1/abilities/reseller-intent/get-summary/run?input[range]=30`. The action runs with POST. Both need a logged in user or an application password.
+
+With WP-CLI 3, `wp ability run reseller-intent/get-summary --range=30 --user=admin` runs a report from the command line.
 
 == External services ==
 
@@ -192,6 +194,9 @@ That API is operated by GoDaddy: [Universal Terms of Service](https://www.godadd
 The default support numbers for the phone shortcode are GoDaddy's published numbers, stored inside the plugin. Showing them makes no external request.
 
 == Upgrade Notice ==
+
+= 2.4.3 =
+Toolbar, menu and dashboard icons that match WordPress 7.2, and abilities that run with no input. Tested with WordPress 7.2, PHP 8.6 and WP-CLI 3.0.1. No settings change.
 
 = 2.4.2 =
 Smaller front-end files on every storefront page. Searches typed without an extension now count under the extension the store looked up. Site Health warns when the events table grows fast. No settings change.
@@ -230,6 +235,18 @@ Transfer searches and product add to cart are tracked now, with a panel each. Th
 The dashboard, Shortcodes and Settings screens are rebuilt, and three low-value panels are gone. The price shortcode is now family-first. Every old embed keeps working. Your data is untouched.
 
 == Changelog ==
+
+= 2.4.3 =
+* Changed: on WordPress 7.2, the toolbar counter uses an outline icon from the new WordPress admin icons, and the Reseller Intent menu item keeps its mark, now drawn the same way as the core menu icons. Earlier WordPress versions keep the icons they had.
+* Changed: the help marks on the dashboard numbers, the panel page buttons, the theming reference toggle and the remove button for support numbers use the same outline icons, on every WordPress version.
+* Changed: the WordPress dashboard widget names a product by its title, such as cPanel Economy, instead of its catalog id.
+* Fixed: a support number row added with Add number showed a red remove button; it now matches the saved rows.
+* Fixed: the search and cart trend chart stays readable on a phone. It drew at a fixed size and shrank its labels to a few pixels.
+* Fixed: gray text in the plugin's admin pages is a little darker and now meets the WCAG AA contrast ratio.
+* Fixed: the remove column of the support numbers table has a heading for screen readers.
+* Fixed: the dashboard no longer jumps while it reloads after a range or page filter change, and the page filter keeps its width when a page is picked.
+* Fixed: an ability called with no input at all, such as a bare REST request, was refused as invalid input. It now uses its defaults: the last 30 days and the default number of rows.
+* Tested with WordPress 7.2, PHP 8.6 and WP-CLI 3.0.1, including its new `wp ability` command.
 
 = 2.4.2 =
 * Added: the front-end scripts and the widget stylesheet now ship minified, less than half the download they were on every storefront page. The readable files still ship and are served when SCRIPT_DEBUG is on.

@@ -403,9 +403,15 @@ final class Reseller_Intent_Abilities {
 
 	// Schema helpers.
 
+	/*
+	 * The empty default lets a caller send no input at all, through REST or
+	 * execute(), and get the documented defaults. Without it core checks
+	 * the missing input against "object" and refuses it.
+	 */
 	private static function range_input( $extra = array() ) {
 		return array(
 			'type'                 => 'object',
+			'default'              => array(),
 			'properties'           => array_merge(
 				array(
 					'range' => array(
@@ -536,8 +542,11 @@ final class Reseller_Intent_Abilities {
 				wp_date( 'M j, Y', strtotime( $to . ' 12:00:00' ) )
 			)
 			: ( $win['bounded']
-				/* translators: %d: number of days */
-				? sprintf( __( 'Last %d days', 'reseller-intent' ), $win['len'] )
+				? sprintf(
+					/* translators: %d: number of days */
+					__( 'Last %d days', 'reseller-intent' ),
+					$win['len']
+				)
 				: __( 'Lifetime', 'reseller-intent' ) );
 
 		return $win;
